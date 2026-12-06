@@ -4,44 +4,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="The data analytics portfolio of AbdulQudus Adebogun, featuring projects in Power BI, data analysis and machine learning.">
+
+    <title>AbdulQudus Adebogun | Data Analytics Portfolio</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-    <title>My Data Analytics Portfolio</title>
 </head>
+
 <body>
 
-    <header>
-        <h1>My Data Analytics Portfolio</h1>
-        <p>Turning data into meaningful insights.</p>
+    <!-- Navigation -->
+    <header class="container">
+        <nav class="navbar">
+            <a href="#" class="logo">AA.</a>
+
+            <ul class="nav-links">
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
     </header>
 
     <main>
-        <section>
-            <h2>About Me</h2>
-            <p>
-                I am an aspiring data scientist with an interest
-                in data analytics, business intelligence and
-                data-driven problem solving.
-            </p>
+
+        <!-- Hero -->
+        <section class="container">
+            <div class="hero">
+                <span class="hero-label">
+                    Data Analytics & Business Intelligence
+                </span>
+
+                <h1>
+                    Turning data into meaningful insights.
+                </h1>
+
+                <p>
+                    I'm AbdulQudus, an early-stage data scientist
+                    with a background in technical programme
+                    management and software development.
+
+                    I enjoy exploring data, building analytical
+                    solutions and communicating insights that
+                    support better decisions.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#projects" class="button button-primary">
+                        Explore my projects
+                    </a>
+
+                    <a href="https://github.com/abduladebogun"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button button-secondary">
+                        Visit GitHub
+                    </a>
+                </div>
+            </div>
         </section>
 
-        <section>
-            <h2>My Projects</h2>
-            <p>My data analytics and Power BI projects will appear here.</p>
+        <!-- Projects -->
+        <section id="projects" class="section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="hero-label">Selected work</span>
+                    <h2>Featured Projects</h2>
+                    <p>
+                        A selection of projects where I apply
+                        data analysis, modelling and visualisation.
+                    </p>
+                </div>
+
+                <article class="project-card">
+
+                    <div class="project-preview">
+                        <div class="project-placeholder">
+                            <span>POWER BI PROJECT</span>
+                            <h3>NASDAQ Stock Performance Analysis</h3>
+                            <p>
+                                Exploring stock performance across
+                                companies, sectors and time periods.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="project-details">
+                        <span class="project-category">
+                            Business Intelligence
+                        </span>
+
+                        <h3>NASDAQ Stock Performance Analysis</h3>
+
+                        <p>
+                            An interactive Power BI report exploring
+                            stock prices, trading volumes, traded
+                            values and price volatility.
+
+                            The project uses a star schema data model,
+                            DAX measures and time-intelligence
+                            calculations to examine stock performance.
+                        </p>
+
+                        <div class="project-tags">
+                            <span>Power BI</span>
+                            <span>DAX</span>
+                            <span>Data Modelling</span>
+                            <span>Data Visualisation</span>
+                        </div>
+
+                        <a href="https://github.com/abduladebogun"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="project-link">
+                            View project on GitHub →
+                        </a>
+                    </div>
+
+                </article>
+
+            </div>
         </section>
 
-        <section>
-            <h2>Contact</h2>
-            <p>
-                <a href="https://github.com/abduladebogun">
-                    GitHub
-                </a>
-            </p>
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="container about-content">
+
+                <div class="section-heading">
+                    <span class="hero-label">A little about me</span>
+                    <h2>My background</h2>
+                </div>
+
+                <p>
+                    My professional journey has included technical
+                    programme management, technical education and
+                    software development.
+
+                    I am now developing my expertise in data science
+                    and analytics, combining my technical background
+                    with an interest in using data to solve practical
+                    problems.
+                </p>
+
+                <p>
+                    My current areas of focus include Python,
+                    Power BI, SQL, data analysis, machine learning
+                    and business intelligence.
+                </p>
+
+            </div>
         </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <span class="hero-label">Get in touch</span>
+                    <h2>Let's connect.</h2>
+                    <p>
+                        Interested in my work or open to discussing
+                        data and analytics opportunities?
+                    </p>
+                </div>
+
+                <div class="hero-actions">
+                    <a href="https://github.com/abduladebogun"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button button-primary">
+                        GitHub
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/adejaremola/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="button button-secondary">
+                        LinkedIn
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
     </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>
+                © 2026 AbdulQudus Adebogun.
+                Built with HTML, CSS and GitHub Pages.
+            </p>
+        </div>
+    </footer>
 
 </body>
 </html>
