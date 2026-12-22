@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NASDAQ Stock Market Analysis | AbdulQudus Adebogun</title>
+
+    <meta name="description" content="A Power BI stock market analytics project exploring NASDAQ company performance, sector comparisons, traded value trends and year-over-year changes.">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="container nav">
+            <a href="index.html" class="logo">
+                AbdulQudus Adebogun
+            </a>
+
+            <div class="nav-links">
+                <a href="index.html#projects">Projects</a>
+                <a href="index.html#about">About</a>
+                <a href="index.html#contact">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Project Introduction -->
+        <section class="project-hero container">
+            <p class="eyebrow">DATA ANALYTICS · POWER BI</p>
+
+            <h1>NASDAQ Stock Market Overview</h1>
+
+            <p class="project-intro">
+                An interactive stock market analytics dashboard built
+                with Power BI to explore company trading activity,
+                sector-level differences, and stock price trends
+                across time.
+            </p>
+
+            <div class="project-meta">
+                <span>Power BI</span>
+                <span>DAX</span>
+                <span>Data Modelling</span>
+                <span>Data Visualization</span>
+            </div>
+        </section>
+
+
+        <!-- Project Overview -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">01 / OVERVIEW</p>
+                <h2>Understanding stock market activity</h2>
+            </div>
+
+            <p>
+                This project explores historical NASDAQ stock market
+                data through a multi-page Power BI report. The dashboard
+                brings together company information, daily stock
+                records, and a dedicated date dimension to support
+                interactive analysis.
+            </p>
+
+            <p>
+                The goal was to move beyond individual stock figures
+                and develop a structured analytical view of trading
+                activity, sector differences, company-level metrics,
+                and changes over time.
+            </p>
+
+        </section>
+
+
+        <!-- Analytical Questions -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">02 / BUSINESS QUESTIONS</p>
+                <h2>Questions explored</h2>
+            </div>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <h3>Trading activity</h3>
+                    <p>
+                        How does average traded value change over time,
+                        and which companies contribute most to the
+                        observed trading activity?
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Sector differences</h3>
+                    <p>
+                        How do sectors compare in average daily price
+                        range and average closing price?
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Year-over-year change</h3>
+                    <p>
+                        How does average traded value compare with the
+                        corresponding period in the previous year?
+                    </p>
+                </article>
+
+                <article class="project-card">
+                    <h3>Company and regional comparison</h3>
+                    <p>
+                        How do company-level stock metrics compare
+                        across sectors and between US-based companies
+                        and companies from the rest of the world?
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Data Model -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">03 / DATA MODEL</p>
+                <h2>A dimensional model for analysis</h2>
+            </div>
+
+            <p>
+                The report uses a simple star-schema-style model
+                separating daily stock records from company and
+                date attributes.
+            </p>
+
+            <div class="data-model">
+
+                <div class="model-table">
+                    <h3>Company Dimension</h3>
+                    <p>companies_nasdaq</p>
+                    <ul>
+                        <li>Company name and symbol</li>
+                        <li>Sector and country</li>
+                        <li>CEO and headquarters</li>
+                        <li>Company characteristics</li>
+                    </ul>
+                </div>
+
+                <div class="model-table fact-table">
+                    <h3>Stock Fact Table</h3>
+                    <p>stocks_nasdaq</p>
+                    <ul>
+                        <li>Open, High, Low, Close</li>
+                        <li>Trading volume</li>
+                        <li>Company identifier</li>
+                        <li>Date identifier</li>
+                    </ul>
+                </div>
+
+                <div class="model-table">
+                    <h3>Date Dimension</h3>
+                    <p>dates_nasdaq</p>
+                    <ul>
+                        <li>Calendar date</li>
+                        <li>Day and weekday</li>
+                        <li>Month and quarter</li>
+                        <li>Year</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <p class="model-note">
+                Company and Date dimensions filter the daily stock
+                fact table through one-to-many relationships.
+                This structure supports consistent filtering and
+                time-based calculations.
+            </p>
+
+        </section>
+
+
+        <!-- Analytical Methods -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">04 / ANALYTICAL METHODS</p>
+                <h2>Measures and calculations</h2>
+            </div>
+
+            <div class="method-list">
+
+                <article>
+                    <h3>Average Traded Value</h3>
+                    <p>
+                        Calculated using daily trading volume multiplied
+                        by closing price, then averaged across the
+                        selected records.
+                    </p>
+
+                    <pre><code>Average Traded Value =
+AVERAGEX(
+    stocks_nasdaq,
+    stocks_nasdaq[Volume]
+        * stocks_nasdaq[Close]
+)</code></pre>
+                </article>
+
+                <article>
+                    <h3>Average Daily Price Range</h3>
+                    <p>
+                        Measures the average daily difference between
+                        a stock's High and Low prices.
+                    </p>
+
+                    <pre><code>Price Volatility =
+AVERAGEX(
+    stocks_nasdaq,
+    stocks_nasdaq[High]
+        - stocks_nasdaq[Low]
+)</code></pre>
+                </article>
+
+                <article>
+                    <h3>Previous-Year Comparison</h3>
+                    <p>
+                        Uses CALCULATE and DATEADD to evaluate average
+                        traded value against the corresponding
+                        date context from the previous year.
+                    </p>
+                </article>
+
+                <article>
+                    <h3>Year-over-Year Percentage Change</h3>
+                    <p>
+                        Calculates the percentage difference between
+                        current-period and previous-year average traded
+                        value, returning blank when either period
+                        lacks data.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- Dashboard Screenshots -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">05 / DASHBOARD</p>
+                <h2>Exploring the report</h2>
+                <p>
+                    The report is organized into three pages,
+                    each offering a different perspective on
+                    stock market activity.
+                </p>
+            </div>
+
+            <article class="dashboard-preview">
+
+                <h3>01 — Stock Market Overview</h3>
+
+                <p>
+                    Market-level KPIs, monthly traded value comparison,
+                    and company-level trading activity.
+                </p>
+
+                <img
+                    src="assets/images/nasdaq-overview.png"
+                    alt="Power BI NASDAQ Stock Market Overview report page"
+                    loading="lazy"
+                >
+
+            </article>
+
+            <article class="dashboard-preview">
+
+                <h3>02 — Stock Performance Analysis</h3>
+
+                <p>
+                    Sector-level average daily price ranges,
+                    average closing prices, and year-over-year
+                    traded value changes.
+                </p>
+
+                <img
+                    src="assets/images/nasdaq-performance.png"
+                    alt="Power BI NASDAQ Stock Performance Analysis report page"
+                    loading="lazy"
+                >
+
+            </article>
+
+            <article class="dashboard-preview">
+
+                <h3>03 — Company &amp; Sector Comparison</h3>
+
+                <p>
+                    Regional sector comparisons and a company
+                    performance table with closing-price trends.
+                </p>
+
+                <img
+                    src="assets/images/nasdaq-company-comparison.png"
+                    alt="Power BI NASDAQ Company and Sector Comparison report page"
+                    loading="lazy"
+                >
+
+            </article>
+
+        </section>
+
+
+        <!-- Findings -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">06 / OBSERVATIONS</p>
+                <h2>Insights from the analysis</h2>
+            </div>
+
+            <ul class="insight-list">
+                <li>
+                    Trading activity varies substantially across
+                    companies, with NVIDIA showing the largest
+                    average traded value in the October 2025
+                    comparison examined in the report.
+                </li>
+
+                <li>
+                    Consumer Discretionary showed the highest
+                    average daily High–Low price range in the
+                    sector comparison examined.
+                </li>
+
+                <li>
+                    The dashboard makes it possible to explore
+                    periods where average closing prices rise
+                    while trading volumes decline.
+                </li>
+
+                <li>
+                    Year-over-year measures help distinguish
+                    absolute trading activity from relative
+                    changes across corresponding periods.
+                </li>
+            </ul>
+
+        </section>
+
+
+        <!-- Limitations -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">07 / LIMITATIONS</p>
+                <h2>Interpreting the metrics</h2>
+            </div>
+
+            <p>
+                Average traded value is estimated using daily
+                volume multiplied by closing price. It is a proxy
+                for trading value rather than official turnover
+                calculated from actual transaction prices.
+            </p>
+
+            <p>
+                Average daily High–Low range is an absolute
+                price measure, not a normalized volatility metric.
+                Differences in share-price levels can therefore
+                affect sector comparisons.
+            </p>
+
+            <p>
+                The dataset ends in 2025 and contains no records
+                for November and December 2025. Missing periods
+                are treated as unavailable rather than as
+                zero-valued trading activity.
+            </p>
+
+        </section>
+
+
+        <!-- Tools -->
+        <section class="project-section container">
+
+            <div class="section-heading">
+                <p class="eyebrow">08 / TOOLS</p>
+                <h2>Tools and techniques</h2>
+            </div>
+
+            <div class="project-meta">
+                <span>Microsoft Power BI</span>
+                <span>DAX</span>
+                <span>Dimensional Data Modelling</span>
+                <span>Time Intelligence</span>
+                <span>Interactive Reporting</span>
+                <span>Data Visualization</span>
+            </div>
+
+        </section>
+
+
+        <!-- Closing -->
+        <section class="project-cta container">
+
+            <h2>Explore more of my work</h2>
+
+            <p>
+                This project is part of my ongoing development
+                in data analytics, business intelligence,
+                and data-driven problem solving.
+            </p>
+
+            <a href="index.html#projects" class="button">
+                Back to Projects
+            </a>
+
+            <a
+                href="https://github.com/abduladebogun"
+                class="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                View GitHub Profile →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <p>
+                © 2026 AbdulQudus Adebogun.
+                Built with curiosity and a commitment to learning.
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
