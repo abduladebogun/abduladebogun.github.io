@@ -164,6 +164,15 @@ a {
     margin-top: 8px;
 }
 
+
+.project-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+
 /* ==========================
    6. Footer
 ========================== */
